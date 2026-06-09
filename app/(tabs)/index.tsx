@@ -4,6 +4,9 @@ import { HelloWave } from '@/components/HelloWave';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { Link } from 'expo-router';
+import { TouchableOpacity } from 'react-native';
+
 
 export default function HomeScreen() {
   return (
@@ -45,6 +48,13 @@ export default function HomeScreen() {
           <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
           <ThemedText type="defaultSemiBold">app-example</ThemedText>.
         </ThemedText>
+      </ThemedView>
+      <ThemedView className="mt-6">
+        <Link href="/login" asChild>
+          <TouchableOpacity className="bg-blue-500 p-4 rounded">
+            <ThemedText className="text-white text-center font-bold">Go to Login</ThemedText>
+          </TouchableOpacity>
+        </Link>
       </ThemedView>
     </ParallaxScrollView>
   );
