@@ -1,0 +1,36 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma-client"
+}
+
+enum TargetRole {
+  CUSTOMER
+  COMPANY
+}
+
+model Review {
+  id          String     @id @default(uuid())
+  bookingId   String
+  reviewerId  String
+  revieweeId  String
+  rating      Int
+  comment     String?
+  targetRole  TargetRole
+  createdAt   DateTime   @default(now())
+
+  @@map("reviews")
+}
+
+model UserTrustScore {
+  userId       String   @id
+  score        Float    @default(100.0)
+  totalReviews Int      @default(0)
+  updatedAt    DateTime @updatedAt
+
+  @@map("user_trust_scores")
+}
